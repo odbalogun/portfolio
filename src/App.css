@@ -7,11 +7,63 @@
 }
 
 /* ================================
+   TOOLTIP STYLES
+   ================================ */
+.tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  border-radius: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  pointer-events: none;
+  margin-bottom: 8px;
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--text-primary);
+}
+
+/* ================================
    HEADER
    ================================ */
 .header {
   padding: 64px 0 48px;
   border-bottom: 1px solid var(--border);
+}
+
+.header-content {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+}
+
+.header-info {
+  flex: 1;
 }
 
 .header .name {
@@ -23,27 +75,132 @@
 .header .title {
   font-size: 1.125rem;
   color: var(--text-secondary);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
-.contact-info {
+.contact-row {
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.contact-links {
+  display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 16px;
+}
+
+.contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
   font-size: 0.875rem;
 }
 
-.contact-info a {
-  color: var(--text-secondary);
-  transition: color 0.2s;
+.contact-item svg {
+  flex-shrink: 0;
 }
 
-.contact-info a:hover {
+.email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  transition: color 0.2s;
+  position: relative;
+}
+
+.email-btn:hover {
   color: var(--text-primary);
 }
 
-.contact-info span {
+.email-btn:hover .email-text {
+  text-decoration: underline;
+}
+
+.email-btn svg:first-child {
+  flex-shrink: 0;
+}
+
+.email-text {
+  margin-right: 4px;
+}
+
+.copy-state {
+  font-size: 0.75rem;
   color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.copy-state svg {
+  width: 14px;
+  height: 14px;
+}
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: var(--text-muted);
+  border-radius: 4px;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.social-icon:hover {
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+}
+
+.social-icon:hover .tooltip,
+.email-btn:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  border-radius: 4px;
+  transition: opacity 0.2s;
+}
+
+.cta-btn:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .header-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .contact-links {
+    justify-content: center;
+  }
+  
+  .social-icons {
+    justify-content: center;
+  }
 }
 
 /* ================================
@@ -128,6 +285,55 @@
   content: '•';
   position: absolute;
   left: 0;
+  color: var(--text-muted);
+}
+
+/* ================================
+   OPEN SOURCE
+   ================================ */
+.oss-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.oss-item {
+  display: block;
+  padding: 16px 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: border-color 0.2s;
+}
+
+.oss-item:hover {
+  border-color: var(--text-muted);
+}
+
+.oss-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.oss-name {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.oss-stars {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.oss-item > p {
+  font-size: 0.875rem;
+  margin-bottom: 8px;
+}
+
+.oss-language {
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
@@ -233,18 +439,67 @@
 }
 
 /* ================================
-   CONTACT
+   MODAL
    ================================ */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: var(--bg-primary);
+  border-radius: 8px;
+  padding: 32px;
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 24px;
+  color: var(--text-muted);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
 .contact-form {
-  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .form-group {
-  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
 }
 
 .form-group label {
-  display: block;
   font-size: 0.875rem;
   font-weight: 500;
   margin-bottom: 6px;
@@ -252,7 +507,6 @@
 
 .form-group input,
 .form-group textarea {
-  width: 100%;
   padding: 10px 12px;
   font-family: var(--font-sans);
   font-size: 0.9375rem;
@@ -270,10 +524,11 @@
 
 .form-group textarea {
   resize: vertical;
+  min-height: 100px;
 }
 
 .submit-btn {
-  padding: 10px 20px;
+  padding: 12px 20px;
   font-size: 0.875rem;
   font-weight: 500;
   background: var(--text-primary);
@@ -287,10 +542,15 @@
 }
 
 .success-message {
-  padding: 16px;
+  text-align: center;
+  padding: 24px;
   background: var(--bg-secondary);
-  border: 1px solid var(--border);
   border-radius: 4px;
+}
+
+.success-message p {
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 /* ================================
