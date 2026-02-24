@@ -69,7 +69,6 @@ function CopyEmail() {
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch (err) {
-      // Fallback for older browsers
       const textArea = document.createElement('textarea')
       textArea.value = email
       textArea.style.position = 'fixed'
@@ -116,6 +115,8 @@ function Header({ onContactClick }) {
     { icon: Icons.Instagram, href: 'https://instagram.com' },
   ]
   
+  const sectors = ['legaltech', 'fintech', 'telecommunications', 'e-commerce', 'startup']
+  
   return (
     <header className="header">
       <div className="container">
@@ -138,6 +139,11 @@ function Header({ onContactClick }) {
                 ))}
               </div>
             </div>
+            <ul className="sectors-list">
+              {sectors.map((sector, i) => (
+                <li key={i} className="sector-item">{sector}</li>
+              ))}
+            </ul>
             <button className="cta-btn" onClick={onContactClick}>Get in Touch</button>
           </div>
         </div>
@@ -163,9 +169,9 @@ function Summary() {
   )
 }
 
-// Experience section
+// Experience section with Show More
 function Experience() {
-  const experiences = [
+  const allExperience = [
     {
       role: 'Senior Fullstack Developer',
       company: 'Tech Company',
@@ -183,9 +189,9 @@ function Experience() {
       period: '2020 - 2022',
       description: [
         'Developed e-commerce platform serving 10k+ monthly users',
-        'Built RESTful APIs and real-time features',
+        'Built RESTful APIs and real-time features with WebSockets',
         'Optimized database queries improving response times by 40%',
-        'Collaborated with design team to improve user with WebSockets experience'
+        'Collaborated with design team to improve user experience'
       ]
     },
     {
@@ -197,15 +203,29 @@ function Experience() {
         'Participated in agile development processes',
         'Maintained and updated existing client projects'
       ]
+    },
+    {
+      role: 'Intern Developer',
+      company: 'Tech Hub',
+      period: '2018 - 2019',
+      description: [
+        'Assisted in building RESTful APIs',
+        'Learned version control with Git',
+        'Contributed to open source projects'
+      ]
     }
   ]
+
+  const [visibleCount, setVisibleCount] = useState(3)
+  const showMore = () => setVisibleCount(allExperience.length)
+  const showLess = () => setVisibleCount(3)
 
   return (
     <section className="section experience">
       <div className="container">
         <h2 className="section-title">Experience</h2>
         <div className="experience-list">
-          {experiences.map((exp, i) => (
+          {allExperience.slice(0, visibleCount).map((exp, i) => (
             <div key={i} className="experience-item">
               <div className="exp-header">
                 <div>
@@ -222,14 +242,19 @@ function Experience() {
             </div>
           ))}
         </div>
+        {allExperience.length > 3 && (
+          <button className="show-more-btn" onClick={visibleCount > 3 ? showLess : showMore}>
+            {visibleCount > 3 ? 'Show less' : `Show more (${allExperience.length - 3} more)`}
+          </button>
+        )}
       </div>
     </section>
   )
 }
 
-// Open Source Projects section
+// Open Source section with Show More
 function OpenSource() {
-  const projects = [
+  const allProjects = [
     {
       name: 'FastAPI Starter',
       description: 'Production-ready FastAPI template with auth, database, and testing setup.',
@@ -250,15 +275,33 @@ function OpenSource() {
       stars: '2.1k',
       language: 'Python',
       link: 'https://github.com'
+    },
+    {
+      name: 'Python CLI Tool',
+      description: 'Command-line utilities for automation tasks.',
+      stars: '340',
+      language: 'Python',
+      link: 'https://github.com'
+    },
+    {
+      name: 'Go API Client',
+      description: 'HTTP client library for Go applications.',
+      stars: '560',
+      language: 'Go',
+      link: 'https://github.com'
     }
   ]
+
+  const [visibleCount, setVisibleCount] = useState(3)
+  const showMore = () => setVisibleCount(allProjects.length)
+  const showLess = () => setVisibleCount(3)
 
   return (
     <section className="section open-source">
       <div className="container">
         <h2 className="section-title">Open Source</h2>
         <div className="oss-list">
-          {projects.map((project, i) => (
+          {allProjects.slice(0, visibleCount).map((project, i) => (
             <a key={i} href={project.link} target="_blank" rel="noopener noreferrer" className="oss-item">
               <div className="oss-header">
                 <h3 className="oss-name">{project.name}</h3>
@@ -269,14 +312,19 @@ function OpenSource() {
             </a>
           ))}
         </div>
+        {allProjects.length > 3 && (
+          <button className="show-more-btn" onClick={visibleCount > 3 ? showLess : showMore}>
+            {visibleCount > 3 ? 'Show less' : `Show more (${allProjects.length - 3} more)`}
+          </button>
+        )}
       </div>
     </section>
   )
 }
 
-// Projects section
+// Projects section with Show More
 function Projects() {
-  const projects = [
+  const allProjects = [
     {
       name: 'E-commerce Platform',
       description: 'Full-featured online store with payment integration, inventory management, and admin dashboard.',
@@ -294,15 +342,37 @@ function Projects() {
       description: 'Scalable API management system with rate limiting, authentication, and analytics.',
       tech: ['Python', 'FastAPI', 'Redis', 'Docker'],
       link: 'https://github.com'
+    },
+    {
+      name: 'Weather Dashboard',
+      description: 'Beautiful weather application with forecasts and location-based alerts.',
+      tech: ['React', 'TypeScript', 'OpenWeather API'],
+      link: 'https://github.com'
+    },
+    {
+      name: 'Blog Platform',
+      description: 'Content management system for bloggers with markdown support.',
+      tech: ['Next.js', 'Prisma', 'PostgreSQL'],
+      link: 'https://github.com'
+    },
+    {
+      name: 'Chat Application',
+      description: 'Real-time messaging app with end-to-end encryption.',
+      tech: ['React', 'Socket.io', 'Express'],
+      link: 'https://github.com'
     }
   ]
+
+  const [visibleCount, setVisibleCount] = useState(3)
+  const showMore = () => setVisibleCount(allProjects.length)
+  const showLess = () => setVisibleCount(3)
 
   return (
     <section className="section projects">
       <div className="container">
         <h2 className="section-title">Projects</h2>
         <div className="project-list">
-          {projects.map((project, i) => (
+          {allProjects.slice(0, visibleCount).map((project, i) => (
             <div key={i} className="project-item">
               <h3 className="project-name">
                 <a href={project.link} target="_blank" rel="noopener noreferrer">
@@ -316,6 +386,11 @@ function Projects() {
             </div>
           ))}
         </div>
+        {allProjects.length > 3 && (
+          <button className="show-more-btn" onClick={visibleCount > 3 ? showLess : showMore}>
+            {visibleCount > 3 ? 'Show less' : `Show more (${allProjects.length - 3} more)`}
+          </button>
+        )}
       </div>
     </section>
   )

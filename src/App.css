@@ -130,19 +130,6 @@
   margin-right: 4px;
 }
 
-.copy-state {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.copy-state svg {
-  width: 14px;
-  height: 14px;
-}
-
 .social-icons {
   display: flex;
   align-items: center;
@@ -170,6 +157,24 @@
 .email-btn:hover .tooltip {
   opacity: 1;
   visibility: visible;
+}
+
+/* Sectors List */
+.sectors-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sector-item {
+  font-size: 0.8125rem;
+  padding: 4px 10px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  text-transform: lowercase;
 }
 
 .cta-btn {
@@ -201,6 +206,10 @@
   .social-icons {
     justify-content: center;
   }
+  
+  .sectors-list {
+    justify-content: center;
+  }
 }
 
 /* ================================
@@ -218,6 +227,27 @@
   letter-spacing: 0.1em;
   color: var(--text-muted);
   margin-bottom: 24px;
+}
+
+/* ================================
+   SHOW MORE BUTTON
+   ================================ */
+.show-more-btn {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.show-more-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
 }
 
 /* ================================
