@@ -8,6 +8,11 @@ const Icons = {
       <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
     </svg>
   ),
+  LinkedIn: () => (
+    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+    </svg>
+  ),
   Location: () => (
     <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
@@ -23,11 +28,6 @@ const Icons = {
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
     </svg>
   ),
-  Instagram: () => (
-    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-    </svg>
-  ),
   Email: () => (
     <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
       <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
@@ -39,7 +39,7 @@ const Icons = {
 function Avatar() {
   return (
     <div className="avatar">
-      <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=oduntan&backgroundColor=b6e3f4" alt="Oduntan Balogun" />
+      <img src="/oduntan_balogun.png" alt="Oduntan Balogun" />
     </div>
   )
 }
@@ -61,7 +61,7 @@ function Modal({ isOpen, onClose, children }) {
 // Copy email handler
 function CopyEmail() {
   const [copied, setCopied] = useState(false)
-  const email = 'hello@oduntan.dev'
+  const email = 'oduntan@live.com'
   
   const handleCopy = async () => {
     try {
@@ -109,13 +109,12 @@ function SocialIcon({ icon: Icon, href }) {
 // Header with icons
 function Header({ onContactClick }) {
   const links = [
-    { icon: Icons.GitHub, href: 'https://github.com' },
-    { icon: Icons.StackOverflow, href: 'https://stackoverflow.com' },
-    { icon: Icons.Twitter, href: 'https://twitter.com' },
-    { icon: Icons.Instagram, href: 'https://instagram.com' },
+    { icon: Icons.GitHub, href: 'https://github.com/odbalogun' },
+    { icon: Icons.LinkedIn, href: 'https://linkedin.com/in/oduntan-balogun' },
+    { icon: Icons.StackOverflow, href: 'https://stackoverflow.com/users/6605785/sigma-b' },
   ]
   
-  const sectors = ['legaltech', 'fintech', 'telecommunications', 'e-commerce', 'startup']
+  const sectors = ['fintech', 'telecommunications', 'e-commerce', 'legal tech', 'startup']
   
   return (
     <header className="header">
@@ -124,13 +123,13 @@ function Header({ onContactClick }) {
           <Avatar />
           <div className="header-info">
             <h1 className="name">Oduntan Balogun</h1>
-            <p className="title">Fullstack Developer</p>
+            <p className="title">Senior Full Stack Developer</p>
             <div className="contact-row">
               <div className="contact-links">
                 <CopyEmail />
                 <span className="contact-item">
                   <Icons.Location />
-                  <span>Nigeria</span>
+                  <span>Lagos, Nigeria</span>
                 </span>
               </div>
               <div className="social-icons">
@@ -159,10 +158,12 @@ function Summary() {
       <div className="container">
         <h2 className="section-title">Summary</h2>
         <p>
-          Fullstack developer with 5+ years of experience building web applications 
-          using Python (Django, Flask, FastAPI) and React. Passionate about creating 
-          efficient, scalable solutions and clean user experiences. Strong focus on 
-          code quality, testing, and continuous learning.
+          Senior Full Stack Developer with 9+ years of experience building scalable web 
+          applications and data-driven systems using Python (Flask, Django) and React.js. 
+          Proven track record in leading cross-functional teams and delivering high-performance 
+          solutions across fintech, telecoms, e-commerce, and legal tech. Committed to clean 
+          code, automation, and mentoring developers to solve complex technical challenges 
+          with simple, efficient architecture.
         </p>
       </div>
     </section>
@@ -173,52 +174,94 @@ function Summary() {
 function Experience() {
   const allExperience = [
     {
-      role: 'Senior Fullstack Developer',
-      company: 'Tech Company',
-      period: '2022 - Present',
+      role: 'Senior Software Engineer',
+      company: 'Andela',
+      period: '',
       description: [
-        'Lead development of microservices architecture using Python and Node.js',
-        'Built and maintained customer-facing web applications with React',
-        'Mentored junior developers and conducted code reviews',
-        'Implemented CI/CD pipelines reducing deployment time by 60%'
+        'Built a Node.js BFF to replace legacy Django backend, improving response times.',
+        'Built modern React.js interface, increasing load performance and user satisfaction.',
+        'Implemented Sentry monitoring, reducing production incident resolution time by ~58%.',
+        'Collaborated cross-functionally to deploy scalable services on Google Cloud.',
+        'Enhanced CI/CD pipelines, cutting release time by ~30%.',
+        'Integrated Google BigQuery, improving reporting speed by ~60%.',
+        'Built real-time job matching and notifications, increasing user engagement by ~30%.'
       ]
     },
     {
-      role: 'Fullstack Developer',
-      company: 'Startup Inc.',
-      period: '2020 - 2022',
+      role: 'Software Engineer',
+      company: 'Sarcos Robotics',
+      period: '',
       description: [
-        'Developed e-commerce platform serving 10k+ monthly users',
-        'Built RESTful APIs and real-time features with WebSockets',
-        'Optimized database queries improving response times by 40%',
-        'Collaborated with design team to improve user experience'
+        'Built and maintained ETL pipelines aggregating Guardian XO & GT utilization data, enabling performance analytics.',
+        'Developed Vue.js admin dashboards for fleet management, diagnostics, and configuration.',
+        'Designed REST APIs with Flask and AWS Lambda, delivering highly available services with 99.9% uptime.',
+        'Partnered with cloud/DevOps teams to deploy serverless ETL and APIs on AWS.',
+        'Implemented automated monitoring and alerting, cutting incident detection time by ~50%.'
       ]
     },
     {
-      role: 'Junior Developer',
-      company: 'Web Agency',
-      period: '2019 - 2020',
+      role: 'Software Engineer',
+      company: 'Bridge Financial Technology',
+      period: '',
       description: [
-        'Built responsive websites using React and Django',
-        'Participated in agile development processes',
-        'Maintained and updated existing client projects'
+        'Leveraged Django ORM to implement complex filtering for financial and portfolio datasets.',
+        'Architected GitLab CI/CD pipelines with automated testing and deployments to AWS.',
+        'Built Python CLI to orchestrate batch ETL workflows, streamlining data ingestion.',
+        'Extended support for long-running workloads using AWS Lambda and AWS Fargate.',
+        'Created reusable AWS SAM template, standardizing Lambda deployments.',
+        'Managed Dockerized services on AWS EC2, ensuring high availability.',
+        'Improved code quality by adding unit tests, reducing production defects.'
       ]
     },
     {
-      role: 'Intern Developer',
-      company: 'Tech Hub',
+      role: 'Software Engineer',
+      company: 'KPMG',
+      period: '2020 - 2021',
+      description: [
+        'Developed custom OCR application to extract structured financial data from scanned client statements.',
+        'Built Vue.js dashboard MVP for real-time monitoring and visualization of client data.',
+        'Designed CI/CD pipeline using Jenkins and Ansible, automating build and deployment.',
+        'Containerized application components using Docker for consistent deployments.'
+      ]
+    },
+    {
+      role: 'Software Engineer / Team Lead',
+      company: 'Carrot Advisory Services',
       period: '2018 - 2019',
       description: [
-        'Assisted in building RESTful APIs',
-        'Learned version control with Git',
-        'Contributed to open source projects'
+        'Led cross-functional team (2 devs, 1 designer) to build Flask and Django REST APIs.',
+        'Designed Django portals for secure data management.',
+        'Automated background tasks using Celery, shell scripts, and Cron.',
+        'Platform awarded United Nations-sponsored WSA Innovation Award in 2018.'
+      ]
+    },
+    {
+      role: 'Software Engineer / Team Lead',
+      company: 'Imaginarium Global Creative',
+      period: '2016 - 2018',
+      description: [
+        'Built modular Python Flask VAS platform for subscriber lifecycle management.',
+        'Led development of high-scale SMS/USSD content delivery platforms.',
+        'Integrated multiple payment gateways for digital services.',
+        'Managed cross-functional team using Clubhouse with CI-based deployments.'
+      ]
+    },
+    {
+      role: 'ETL Analyst / Software Engineer',
+      company: 'Bluechip Technologies',
+      period: '2013 - 2016',
+      description: [
+        'Provided second-level support for enterprise applications at Etisalat.',
+        'Developed mobile subscriber plans using PL/SQL and shell scripts.',
+        'Automated loading of large data files into Oracle Exadata Machine.',
+        'Wrote PL/SQL procedures for transactional data analysis and reporting.'
       ]
     }
   ]
 
-  const [visibleCount, setVisibleCount] = useState(3)
+  const [visibleCount, setVisibleCount] = useState(4)
   const showMore = () => setVisibleCount(allExperience.length)
-  const showLess = () => setVisibleCount(3)
+  const showLess = () => setVisibleCount(4)
 
   return (
     <section className="section experience">
@@ -232,7 +275,7 @@ function Experience() {
                   <h3 className="role">{exp.role}</h3>
                   <p className="company">{exp.company}</p>
                 </div>
-                <span className="period mono">{exp.period}</span>
+                {exp.period && <span className="period mono">{exp.period}</span>}
               </div>
               <ul className="description">
                 {exp.description.map((item, j) => (
@@ -242,9 +285,9 @@ function Experience() {
             </div>
           ))}
         </div>
-        {allExperience.length > 3 && (
-          <button className="show-more-btn" onClick={visibleCount > 3 ? showLess : showMore}>
-            {visibleCount > 3 ? 'Show less' : `Show more (${allExperience.length - 3} more)`}
+        {allExperience.length > 4 && (
+          <button className="show-more-btn" onClick={visibleCount > 4 ? showLess : showMore}>
+            {visibleCount > 4 ? 'Show less' : `Show more (${allExperience.length - 4} more)`}
           </button>
         )}
       </div>
@@ -274,20 +317,6 @@ function OpenSource() {
       description: 'Lightweight CMS built with Django for simple content management.',
       stars: '2.1k',
       language: 'Python',
-      link: 'https://github.com'
-    },
-    {
-      name: 'Python CLI Tool',
-      description: 'Command-line utilities for automation tasks.',
-      stars: '340',
-      language: 'Python',
-      link: 'https://github.com'
-    },
-    {
-      name: 'Go API Client',
-      description: 'HTTP client library for Go applications.',
-      stars: '560',
-      language: 'Go',
       link: 'https://github.com'
     }
   ]
@@ -326,39 +355,39 @@ function OpenSource() {
 function Projects() {
   const allProjects = [
     {
-      name: 'E-commerce Platform',
-      description: 'Full-featured online store with payment integration, inventory management, and admin dashboard.',
-      tech: ['Django', 'React', 'PostgreSQL', 'Stripe'],
+      name: 'Matcher Workbench',
+      description: 'Internal project at Andela - Node.js BFF with React.js frontend for legacy replacement.',
+      tech: ['Node.js', 'React.js', 'Google Cloud', 'Sentry'],
       link: 'https://github.com'
     },
     {
-      name: 'Task Management App',
-      description: 'Collaborative project management tool with real-time updates and team features.',
-      tech: ['React', 'Node.js', 'MongoDB', 'Socket.io'],
+      name: 'Bridge Talent Platform',
+      description: 'Flask and React.js MVP scaled to production-grade with BigQuery integration.',
+      tech: ['Flask', 'React.js', 'Google BigQuery', 'GCP'],
       link: 'https://github.com'
     },
     {
-      name: 'API Gateway Service',
-      description: 'Scalable API management system with rate limiting, authentication, and analytics.',
-      tech: ['Python', 'FastAPI', 'Redis', 'Docker'],
+      name: 'ETL Pipeline System',
+      description: 'Vue.js admin dashboards for fleet management and diagnostics.',
+      tech: ['Vue.js', 'AWS Lambda', 'Flask', 'ETL'],
       link: 'https://github.com'
     },
     {
-      name: 'Weather Dashboard',
-      description: 'Beautiful weather application with forecasts and location-based alerts.',
-      tech: ['React', 'TypeScript', 'OpenWeather API'],
+      name: 'Financial Data Platform',
+      description: 'Django-based platform for financial and portfolio data management.',
+      tech: ['Django', 'AWS', 'PostgreSQL', 'Docker'],
       link: 'https://github.com'
     },
     {
-      name: 'Blog Platform',
-      description: 'Content management system for bloggers with markdown support.',
-      tech: ['Next.js', 'Prisma', 'PostgreSQL'],
+      name: 'OCR Application',
+      description: 'Custom OCR for extracting financial data from scanned documents.',
+      tech: ['Python', 'Vue.js', 'Jenkins', 'Docker'],
       link: 'https://github.com'
     },
     {
-      name: 'Chat Application',
-      description: 'Real-time messaging app with end-to-end encryption.',
-      tech: ['React', 'Socket.io', 'Express'],
+      name: 'VAS Platform',
+      description: 'Flask VAS platform for telecom subscriber lifecycle management.',
+      tech: ['Flask', 'Python', 'Celery', 'SMS/USSD'],
       link: 'https://github.com'
     }
   ]
@@ -401,23 +430,23 @@ function Skills() {
   const skillCategories = [
     {
       name: 'Languages',
-      skills: 'Python, JavaScript, TypeScript, SQL'
+      skills: 'Python, JavaScript (ES6+), PHP, Golang, Dart, SQL, PL/SQL'
     },
     {
-      name: 'Frontend',
-      skills: 'React, HTML, CSS, Tailwind'
-    },
-    {
-      name: 'Backend',
-      skills: 'Django, Flask, FastAPI, Node.js, Express'
+      name: 'Frameworks',
+      skills: 'Flask, Django, FastAPI, React.js, Next.js, Vue.js, Flutter'
     },
     {
       name: 'Databases',
-      skills: 'PostgreSQL, MongoDB, SQLite, Redis'
+      skills: 'PostgreSQL, MySQL, MongoDB, Oracle 12c, Redis, Elasticsearch'
     },
     {
-      name: 'Tools & DevOps',
-      skills: 'Git, Docker, AWS, Linux, Nginx'
+      name: 'Cloud',
+      skills: 'AWS, GCP, Microsoft Azure, Vercel, Serverless'
+    },
+    {
+      name: 'DevOps',
+      skills: 'Docker, Kubernetes, Terraform, GitHub Actions, GitLab CI, Jenkins, Ansible'
     }
   ]
 
@@ -442,16 +471,21 @@ function Skills() {
 function Education() {
   const education = [
     {
-      degree: 'Bachelor of Science in Computer Science',
-      school: 'University Name',
-      year: '2015 - 2019'
+      degree: 'B.Sc. Information & Communication Technology',
+      school: 'Crawford University',
+      year: 'June 2011'
+    },
+    {
+      degree: 'Microsoft Azure Fundamentals',
+      school: 'Microsoft',
+      year: 'August 2020'
     }
   ]
 
   return (
     <section className="section education">
       <div className="container">
-        <h2 className="section-title">Education</h2>
+        <h2 className="section-title">Education & Certifications</h2>
         {education.map((edu, i) => (
           <div key={i} className="education-item">
             <div className="edu-header">

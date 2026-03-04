@@ -60,6 +60,8 @@
   height: 120px;
   border-radius: 50%;
   border: 2px solid var(--border);
+  object-fit: cover;
+  object-position: center top;
 }
 
 .header-info {
@@ -165,16 +167,22 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 20px;
+  font-size: 0.875rem;
+  /* color: var(--text-secondary); */
 }
 
 .sector-item {
-  font-size: 0.8125rem;
-  padding: 4px 10px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  color: var(--text-secondary);
-  text-transform: lowercase;
+  display: inline;
+}
+
+.sector-item::after {
+  content: '•';
+  margin-left: 8px;
+  color: var(--text-muted);
+}
+
+.sector-item:last-child::after {
+  content: '';
 }
 
 .cta-btn {
