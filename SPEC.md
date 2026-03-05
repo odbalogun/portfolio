@@ -2,224 +2,117 @@
 
 ## 1. Project Overview
 
-- **Project Name**: Oduntan Balogun Portfolio
+- **Project Name**: Odun. Portfolio
 - **Project Type**: Single-page React Portfolio Website
-- **Core Functionality**: A visually striking portfolio showcasing a fullstack Python React developer's skills, projects, and contact information
+- **Core Functionality**: A clean, elegant portfolio showcasing a Full Stack Developer's websites, libraries, and web applications
 - **Target Users**: Potential employers, clients, and collaborators
 
 ---
 
 ## 2. UI/UX Specification
 
+### Design Philosophy
+A refined, minimal portfolio with a monochrome palette accented by gold. Clean typography and generous whitespace create a premium, editorial feel.
+
+### Color Palette
+
+**Primary Colors:**
+- Background Primary: `#0a0a0a` (pure black)
+- Background Secondary: `#141414` (soft black)
+- Background Tertiary: `#1f1f1f` (elevated surfaces)
+
+**Text Colors:**
+- Text Primary: `#ffffff` (white)
+- Text Secondary: `#a3a3a3` (medium gray)
+- Text Muted: `#737373` (dark gray)
+
+**Accent:**
+- Accent Gold: `#d4af37` (classic gold)
+- Accent Gold Light: `#e5c158` (light gold for hover)
+
+**Borders:**
+- Border: `#2a2a2a` (subtle gray)
+- Border Light: `#333333`
+
+### Typography
+
+**Font Families:**
+- Headings: "Space Grotesk" - Clean, geometric sans-serif with personality
+- Body: "Inter" - Highly readable, neutral sans-serif
+
+**Font Sizes:**
+- Hero Name: 72px (desktop), 40px (mobile)
+- Section Titles: 40px (desktop), 28px (mobile)
+- Body: 16px
+- Small: 14px
+
 ### Layout Structure
 
-**Page Sections (in order):**
-1. **Navigation** - Fixed top navbar with smooth scroll links
-2. **Hero** - Full viewport height introduction section
-3. **About** - Brief bio and profile image
-4. **Skills** - Technical skills showcase
-5. **Projects** - Portfolio of work samples
-6. **Contact** - Contact form and social links
-7. **Footer** - Copyright and quick links
+**Page Sections:**
+1. **Navigation** - Minimal fixed navbar
+2. **Hero** - Full viewport with "Odun." branding
+3. **About** - Brief bio and profile
+4. **Work** - Filterable project showcase
+5. **Skills** - Technical expertise
+6. **Experience** - Work history
+7. **Contact** - CTA section
+8. **Footer** - Minimal footer
 
-**Responsive Breakpoints:**
-- Mobile: < 768px
-- Tablet: 768px - 1024px
-- Desktop: > 1024px
-
-### Visual Design
-
-**Color Palette:**
-- Background Primary: `#0a0a0f` (deep charcoal black)
-- Background Secondary: `#12121a` (slightly lighter)
-- Text Primary: `#f5f5f7` (off-white)
-- Text Secondary: `#8b8b9a` (muted gray)
-- Accent Primary: `#00d4aa` (vibrant teal)
-- Accent Secondary: `#ff6b6b` (coral red)
-- Accent Tertiary: `#ffd93d` (golden yellow)
-- Border/Divider: `#2a2a3a` (subtle purple-gray)
-
-**Typography:**
-- Headings: "Syne" (Google Fonts) - Bold, distinctive geometric sans
-- Body: "DM Sans" (Google Fonts) - Clean, readable
-- Code/Technical: "JetBrains Mono" (Google Fonts) - Monospace for skills
-- Hero Name Size: 72px (desktop), 42px (mobile)
-- Section Titles: 48px (desktop), 32px (mobile)
-- Body Text: 18px
-- Small Text: 14px
-
-**Spacing System:**
-- Section Padding: 120px vertical (desktop), 80px (mobile)
+### Spacing
+- Section Padding: 100px vertical (desktop), 60px (mobile)
 - Container Max Width: 1200px
-- Component Gap: 40px
-- Card Padding: 32px
-
-**Visual Effects:**
-- Glassmorphism on cards: `backdrop-filter: blur(10px)` with semi-transparent backgrounds
-- Gradient accents: Linear gradient using accent colors
-- Glow effects: Box shadows with accent colors on hover
-- Subtle noise texture overlay on background
-
-### Components
-
-**1. Navigation Bar**
-- Fixed position, transparent initially, solid on scroll
-- Logo/Name on left: "ODB" in accent color
-- Nav links on right: About, Skills, Projects, Contact
-- Mobile: Hamburger menu with slide-in drawer
-- Hover: Link underlines animate from left to right with accent color
-
-**2. Hero Section**
-- Full viewport height (100vh)
-- Animated gradient background with floating shapes
-- Name: "Oduntan Balogun"
-- Title: "Fullstack Python & React Developer"
-- Tagline: "Building elegant solutions with code"
-- CTA Button: "View My Work" (scrolls to projects)
-- Social icons row below CTA
-- Scroll indicator at bottom (animated chevron)
-
-**3. About Section**
-- Two column layout (image + text)
-- Profile placeholder: Stylized avatar/icon with gradient border
-- Bio text with highlighted key phrases
-- Quick stats: Years of experience, projects completed, etc.
-
-**4. Skills Section**
-- Grid layout of skill categories
-- Each category as a card with icon
-- Skills displayed as tags with hover effects
-- Categories: Python, React/Frontend, Backend, Databases, DevOps, Tools
-
-**5. Projects Section**
-- Grid of project cards (3 columns desktop, 2 tablet, 1 mobile)
-- Project card contains:
-  - Project thumbnail/image area (gradient placeholder)
-  - Project title
-  - Tech stack tags
-  - Brief description
-  - Links: Live Demo, GitHub
-- Hover: Card lifts with shadow, image zooms slightly
-
-**6. Contact Section**
-- Centered layout
-- Heading: "Let's Work Together"
-- Contact form: Name, Email, Message fields
-- Submit button with loading state
-- Social links: GitHub, LinkedIn, Twitter, Email
-- Decorative elements around form
-
-**7. Footer**
-- Minimal design
-- Copyright text
-- Back to top button
-- Social icons (small)
-
-### Animations & Interactions
-
-**Page Load:**
-- Staggered fade-in for hero elements (name, title, buttons)
-- Delay sequence: 0.1s between elements
-
-**Scroll Animations:**
-- Sections fade in and slide up on scroll into view
-- Use Intersection Observer for triggering
-
-**Hover Effects:**
-- Buttons: Scale up 1.05, glow effect
-- Cards: Lift with enhanced shadow
-- Links: Underline animation
-- Social icons: Color change to accent
-
-**Micro-interactions:**
-- Navbar background opacity transitions on scroll
-- Smooth scroll behavior for all anchor links
-- Form field focus states with accent border
+- Component Gap: 32px
 
 ---
 
-## 3. Functionality Specification
+## 3. Component Specifications
 
-### Core Features
+### 3.1 Navigation Bar
+- Fixed position, transparent → solid black on scroll
+- Logo: "Odun" with gold period ("Odun.")
+- Links: About, Work, Skills, Experience, Contact
+- Mobile: Hamburger menu
 
-1. **Smooth Scrolling Navigation**
-   - Click nav links to smoothly scroll to sections
-   - Active section highlighted in nav
+### 3.2 Hero Section
+- Full viewport height
+- Large "Odun." text with gold period
+- Subtitle: "Full Stack Developer"
+- Tagline
+- CTA button with gold accent
+- Scroll indicator
 
-2. **Responsive Design**
-   - Fully responsive across all breakpoints
-   - Mobile hamburger menu with animated toggle
+### 3.3 Work Showcase
+- Filter tabs: All | Websites | Libraries | Web Apps
+- Grid layout: 3 columns (desktop), 2 (tablet), 1 (mobile)
+- Project cards with hover effects
+- Gold accents on interactive elements
 
-3. **Project Showcase**
-   - Display 4-6 sample projects
-   - Each project shows: title, description, tech stack, links
+### 3.4 Skills Section
+- Clean grid layout
+- Category labels with gold accents
 
-4. **Contact Form**
-   - Form validation (required fields, email format)
-   - Visual feedback on submission (success message)
-   - Note: Form will be UI-only (no backend)
+### 3.5 Experience Section
+- Timeline layout
+- Company names in gold
 
-5. **Social Links**
-   - GitHub, LinkedIn, Twitter, Email links
-   - Open in new tab
-
-### User Interactions
-
-- Click navigation → Smooth scroll to section
-- Hover on cards → Lift and glow effect
-- Click project link → Open in new tab
-- Submit contact form → Show success message
-- Click back to top → Scroll to hero
-
-### Data
-
-**Developer Info:**
-- Name: Oduntan Balogun
-- Title: Fullstack Python & React Developer
-- Location: Nigeria (implied by time zone)
-- Bio: Passionate developer focused on building scalable web applications
-
-**Skills to Display:**
-- Python, Django, Flask, FastAPI
-- React, JavaScript, TypeScript, Tailwind CSS
-- Node.js, Express
-- PostgreSQL, MongoDB, SQLite
-- Docker, Git, AWS
-- VS Code, Figma
-
-**Sample Projects (placeholders):**
-1. E-commerce Platform - Django + React
-2. Task Management App - React + Node.js
-3. Portfolio CMS - Python + PostgreSQL
-4. Real-time Chat App - React + Socket.io
-5. Weather Dashboard - React + OpenWeather API
+### 3.6 Contact Section
+- "Let's Work Together" headline
+- Email with gold hover effect
+- Social links
 
 ---
 
-## 4. Acceptance Criteria
+## 4. Functionality
 
-### Visual Checkpoints
-- [ ] Dark theme with teal/coral accents visible
-- [ ] Syne font renders for headings
-- [ ] Hero section fills viewport with animated background
-- [ ] Navigation is fixed and transitions on scroll
-- [ ] All sections have proper spacing and alignment
-- [ ] Cards have glassmorphism effect
-- [ ] Hover effects work on all interactive elements
-- [ ] Mobile menu functions correctly
-- [ ] Responsive layout works at all breakpoints
+- Smooth scroll navigation
+- Project filtering by category
+- Responsive design
+- Hover effects with gold accents
 
-### Functional Checkpoints
-- [ ] All navigation links scroll smoothly to sections
-- [ ] Form validation displays error messages
-- [ ] Form shows success message on submit
-- [ ] Social links open in new tabs
-- [ ] Animations trigger on scroll
-- [ ] Page loads without console errors
+---
 
-### Technical Requirements
-- [ ] Built with React + Vite
-- [ ] CSS modules or styled-components for styling
-- [ ] No external UI libraries (custom components only)
-- [ ] Optimized images and assets
-- [ ] Clean, semantic HTML
+## 5. Technical
+
+- React + Vite
+- Custom CSS (no frameworks)
+- Google Fonts: Space Grotesk + Inter
