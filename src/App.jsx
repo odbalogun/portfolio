@@ -95,6 +95,11 @@ const Icons = {
       <path d="M5 12h14M12 5l7 7-7 7"/>
     </svg>
   ),
+  Download: ({ size = 16 }) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width={size} height={size}>
+      <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+    </svg>
+  ),
   ChevronDown: ({ size = 16 }) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width={size} height={size}>
       <path d="M6 9l6 6 6-6"/>
@@ -186,7 +191,7 @@ function Hero() {
       <div className="container">
         <div className="hero-content">
           <div className="hero-image">
-            <img src="/oduntan_balogun.jpeg" alt="Odun" />
+            <img src="/assets/oduntan_balogun.jpeg" alt="Odun" />
           </div>
           <p className="hero-greeting">Hello, I'm</p>
           <div className="hero-logo">
@@ -233,7 +238,7 @@ function About() {
       <div className="container">
         <div className="about-content">
           <div className="about-image">
-            <img src="/oduntan_balogun.jpeg" alt="Oduntan Balogun" />
+            <img src="/assets/oduntan_balogun.jpeg" alt="Oduntan Balogun" />
           </div>
           <div className="about-text">
             <h2>A bit about me</h2>
@@ -521,8 +526,20 @@ function Experience() {
   return (
     <section ref={ref} className={`section experience fade-in ${isVisible ? 'visible' : ''}`} id="experience">
       <div className="container">
-        <h2 className="section-title">Experience</h2>
-        <p className="section-subtitle">My professional journey</p>
+        <div className="section-header">
+          <div>
+            <h2 className="section-title">Experience</h2>
+            <p className="section-subtitle">My professional journey</p>
+          </div>
+          <a 
+            href="/assets/OduntanBalogunResumeV10_2.pdf" 
+            download="OduntanBalogunResume.pdf"
+            className="hero-cta"
+          >
+            <Icons.Download size={18} />
+            Download Resume
+          </a>
+        </div>
         
         <div className="experience-list">
           {experiences.slice(0, visibleCount).map((exp, index) => (

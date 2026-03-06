@@ -673,6 +673,26 @@
   color: var(--accent-gold);
 }
 
+/* Resume Download Button */
+.resume-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 32px;
+  transition: all 0.3s ease;
+}
+
+.resume-download-btn:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
 @media (max-width: 768px) {
   .experience-item {
     grid-template-columns: 1fr;
