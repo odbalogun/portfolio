@@ -464,6 +464,18 @@
   color: var(--text-muted);
 }
 
+.project-thumbnail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover .project-thumbnail-img {
+  transform: scale(1.05);
+}
+
 .project-info {
   padding: 20px;
 }
@@ -535,6 +547,16 @@
 
 .project-link:hover {
   color: var(--accent-gold);
+}
+
+.project-link-disabled {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 @media (max-width: 1024px) {
@@ -922,6 +944,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top;
 }
 
 .carousel-btn {
@@ -1050,6 +1073,20 @@
   gap: 8px;
   padding: 12px 24px;
   font-size: 0.9375rem;
+}
+
+.modal-links .btn-disabled {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 0.9375rem;
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 @keyframes fadeIn {

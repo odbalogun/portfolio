@@ -298,6 +298,13 @@ function About() {
 function ProjectModal({ project, isOpen, onClose }) {
   const [currentSlide, setCurrentSlide] = useState(0)
   
+  // Reset carousel when modal opens or project changes
+  useEffect(() => {
+    if (isOpen) {
+      setCurrentSlide(0)
+    }
+  }, [project, isOpen])
+  
   if (!isOpen || !project) return null
   
   const slides = project.images || []
@@ -375,14 +382,28 @@ function ProjectModal({ project, isOpen, onClose }) {
           </div>
           
           <div className="modal-links">
-            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="hero-cta">
-              <Icons.ExternalLink size={16} />
-              Live Demo
-            </a>
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-              <Icons.GitHub size={16} />
-              View Code
-            </a>
+            {project.isLive ? (
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="hero-cta">
+                <Icons.ExternalLink size={16} />
+                View Website
+              </a>
+            ) : (
+              <span className="btn btn-disabled">
+                <Icons.ExternalLink size={16} />
+                Work in Progress
+              </span>
+            )}
+            {project.isPrivateRepo ? (
+              <span className="btn btn-disabled">
+                <Icons.GitHub size={16} />
+                Private Repo
+              </span>
+            ) : (
+              <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                <Icons.GitHub size={16} />
+                View Code
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -398,7 +419,7 @@ function Work() {
 
   const projects = [
     {
-      name: 'E-Commerce Platform',
+      name: 'HeimatHub',
       category: 'webapp',
       categoryLabel: 'Web Application',
       description: 'Full-featured e-commerce platform with payment integration, inventory management, and admin dashboard.',
@@ -413,43 +434,22 @@ function Work() {
         'Email notifications'
       ],
       images: [
-        'https://picsum.photos/seed/ecommerce1/800/450',
-        'https://picsum.photos/seed/ecommerce2/800/450',
-        'https://picsum.photos/seed/ecommerce3/800/450'
+        '/assets/heimathub/image_1.png',
+        '/assets/heimathub/image_2.png',
+        '/assets/heimathub/image_3.png'
       ],
       demo: 'https://github.com',
-      github: 'https://github.com'
+      github: 'https://github.com/odbalogun/heimathub-frontend',
+      isLive: false,
+      isPrivateRepo: false
     },
     {
-      name: 'Task Management App',
-      category: 'webapp',
-      categoryLabel: 'Web Application',
-      description: 'Real-time task management application with team collaboration, drag-and-drop boards, and notifications.',
-      fullDescription: 'A collaborative task management application designed for teams to organize, track, and manage their work efficiently. Features real-time updates and intuitive drag-and-drop interface.',
-      tech: ['React', 'Node.js', 'MongoDB', 'Socket.io', 'Express'],
-      features: [
-        'Real-time collaboration',
-        'Drag-and-drop task boards',
-        'Team workspaces',
-        'Task assignments and comments',
-        'Due dates and reminders',
-        'Activity timeline'
-      ],
-      images: [
-        'https://picsum.photos/seed/task1/800/450',
-        'https://picsum.photos/seed/task2/800/450',
-        'https://picsum.photos/seed/task3/800/450'
-      ],
-      demo: 'https://github.com',
-      github: 'https://github.com'
-    },
-    {
-      name: 'FastAPI Starter Kit',
-      category: 'library',
-      categoryLabel: 'Library',
+      name: 'Space Dev Consulting',
+      category: 'website',
+      categoryLabel: 'Website',
       description: 'Production-ready FastAPI template with authentication, database setup, and testing infrastructure.',
       fullDescription: 'A comprehensive starting point for building production-grade APIs with FastAPI. Includes best practices for authentication, database integration, testing, and deployment.',
-      tech: ['Python', 'FastAPI', 'SQLAlchemy', 'Pytest', 'JWT'],
+      tech: ['HTML', 'CSS', 'SQLAlchemy', 'Pytest', 'JWT'],
       features: [
         'JWT authentication',
         'Database integration (SQLAlchemy)',
@@ -459,19 +459,21 @@ function Work() {
         'Docker support'
       ],
       images: [
-        'https://picsum.photos/seed/fastapi1/800/450',
-        'https://picsum.photos/seed/fastapi2/800/450'
+        '/assets/spacedev/image_1.png',
+        '/assets/spacedev/image_2.png',
+        '/assets/spacedev/image_3.png'
       ],
-      demo: 'https://github.com',
-      github: 'https://github.com'
+      github: 'https://github.com/odbalogun/spacedev',
+      isLive: false,
+      isPrivateRepo: false
     },
     {
-      name: 'Portfolio CMS',
+      name: 'Tonbara Joses',
       category: 'website',
       categoryLabel: 'Website',
       description: 'Content management system designed for portfolios with markdown support and SEO optimization.',
       fullDescription: 'A lightweight, elegant content management system built specifically for creative professionals to showcase their work. Features markdown support, custom themes, and built-in SEO tools.',
-      tech: ['Django', 'PostgreSQL', 'AWS S3', 'Markdown'],
+      tech: ['HTML', 'CSS', 'PHP'],
       features: [
         'Markdown content support',
         'Customizable themes',
@@ -481,57 +483,38 @@ function Work() {
         'Contact forms'
       ],
       images: [
-        'https://picsum.photos/seed/portfolio1/800/450',
-        'https://picsum.photos/seed/portfolio2/800/450',
-        'https://picsum.photos/seed/portfolio3/800/450'
+        '/assets/tonbarajoses/image_1.png',
+        '/assets/tonbarajoses/image_2.png',
+        '/assets/tonbarajoses/image_3.png'
       ],
-      demo: 'https://github.com',
-      github: 'https://github.com'
+      demo: 'https://tonbarajoses.com',
+      github: 'https://github.com/odbalogun/tonbarajoses',
+      isLive: true,
+      isPrivateRepo: false
     },
     {
-      name: 'Weather Dashboard',
-      category: 'website',
-      categoryLabel: 'Website',
-      description: 'Beautiful weather dashboard with forecasts, maps, and historical data visualization.',
-      fullDescription: 'An interactive weather application that provides current conditions, forecasts, and historical weather data with beautiful visualizations and maps.',
-      tech: ['React', 'OpenWeather API', 'Chart.js', 'Leaflet'],
+      name: 'Legacy In Order',
+      category: 'webapp',
+      categoryLabel: 'Web Application',
+      description: 'Real-time task management application with team collaboration, drag-and-drop boards, and notifications.',
+      fullDescription: 'A collaborative task management application designed for teams to organize, track, and manage their work efficiently. Features real-time updates and intuitive drag-and-drop interface.',
+      tech: ['React', 'Xano', 'AWS S3'],
       features: [
-        'Current weather display',
-        '7-day forecast',
-        'Historical data charts',
-        'Interactive maps',
-        'Location search',
-        'Weather alerts'
+        'Real-time collaboration',
+        'Drag-and-drop task boards',
+        'Team workspaces',
+        'Task assignments and comments',
+        'Due dates and reminders',
+        'Activity timeline'
       ],
       images: [
-        'https://picsum.photos/seed/weather1/800/450',
-        'https://picsum.photos/seed/weather2/800/450',
-        'https://picsum.photos/seed/weather3/800/450'
+        '/assets/legacyinorder/image_1.png',
+        '/assets/legacyinorder/image_2.png',
+        '/assets/legacyinorder/image_3.png'
       ],
-      demo: 'https://github.com',
-      github: 'https://github.com'
-    },
-    {
-      name: 'Django Utils',
-      category: 'library',
-      categoryLabel: 'Library',
-      description: 'Collection of reusable Django utilities for common web development patterns.',
-      fullDescription: 'A Python package containing reusable Django utilities for common patterns including custom managers, decorators, middleware, and template tags.',
-      tech: ['Python', 'Django', 'DRF'],
-      features: [
-        'Custom model managers',
-        'API rate limiting',
-        'Caching utilities',
-        'Template filters',
-        'Logging configuration',
-        'Testing utilities'
-      ],
-      images: [
-        'https://picsum.photos/seed/django1/800/450',
-        'https://picsum.photos/seed/django2/800/450'
-      ],
-      demo: 'https://github.com',
-      github: 'https://github.com'
+      demo: 'https://legacyinorder.com',
+      isLive: true,
+      isPrivateRepo: true
     }
   ]
 
@@ -580,9 +563,13 @@ function Work() {
               onClick={() => setSelectedProject(project)}
             >
               <div className="project-thumbnail">
-                <div className="project-thumbnail-icon">
-                  <Icons.Code />
-                </div>
+                {project.images && project.images.length > 0 ? (
+                  <img src={project.images[0]} alt={project.name} className="project-thumbnail-img" />
+                ) : (
+                  <div className="project-thumbnail-icon">
+                    <Icons.Code />
+                  </div>
+                )}
               </div>
               <div className="project-info">
                 <span className={`project-category ${project.category}`}>
@@ -601,14 +588,28 @@ function Work() {
                   ))}
                 </div>
                 <div className="project-links">
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link" onClick={e => e.stopPropagation()}>
-                    <Icons.ExternalLink size={14} />
-                    Live Demo
-                  </a>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link" onClick={e => e.stopPropagation()}>
-                    <Icons.GitHub size={14} />
-                    GitHub
-                  </a>
+                  {project.isLive ? (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link" onClick={e => e.stopPropagation()}>
+                      <Icons.ExternalLink size={14} />
+                      View Website
+                    </a>
+                  ) : (
+                    <span className="project-link-disabled">
+                      <Icons.ExternalLink size={14} />
+                      Work in Progress
+                    </span>
+                  )}
+                  {project.isPrivateRepo ? (
+                    <span className="project-link-disabled">
+                      <Icons.GitHub size={14} />
+                      Private Repo
+                    </span>
+                  ) : (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link" onClick={e => e.stopPropagation()}>
+                      <Icons.GitHub size={14} />
+                      GitHub
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
