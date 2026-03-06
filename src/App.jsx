@@ -105,6 +105,21 @@ const Icons = {
       <path d="M6 9l6 6 6-6"/>
     </svg>
   ),
+  ChevronLeft: ({ size = 24 }) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width={size} height={size}>
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+  ),
+  ChevronRight: ({ size = 24 }) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width={size} height={size}>
+      <path d="M9 18l6-6-6-6"/>
+    </svg>
+  ),
+  Close: ({ size = 24 }) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width={size} height={size}>
+      <path d="M18 6L6 18M6 6l12 12"/>
+    </svg>
+  ),
   Code: ({ size = 48 }) => (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width={size} height={size}>
       <path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
@@ -279,10 +294,107 @@ function About() {
   )
 }
 
+// Project Modal Component
+function ProjectModal({ project, isOpen, onClose }) {
+  const [currentSlide, setCurrentSlide] = useState(0)
+  
+  if (!isOpen || !project) return null
+  
+  const slides = project.images || []
+  const totalSlides = slides.length || 1
+  
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % totalSlides)
+  }
+  
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides)
+  }
+  
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-content project-modal" onClick={e => e.stopPropagation()}>
+        <button className="modal-close" onClick={onClose}>
+          <Icons.Close size={24} />
+        </button>
+        
+        {totalSlides > 1 && (
+          <div className="carousel">
+            <button className="carousel-btn carousel-prev" onClick={prevSlide}>
+              <Icons.ChevronLeft size={24} />
+            </button>
+            <div className="carousel-slide">
+              <div className="carousel-image" style={{ background: 'var(--bg-tertiary)' }}>
+                {slides[currentSlide] ? (
+                  <img src={slides[currentSlide]} alt={`${project.name} ${currentSlide + 1}`} />
+                ) : (
+                  <Icons.Code size={64} />
+                )}
+              </div>
+            </div>
+            <button className="carousel-btn carousel-next" onClick={nextSlide}>
+              <Icons.ChevronRight size={24} />
+            </button>
+            {totalSlides > 1 && (
+              <div className="carousel-dots">
+                {slides.map((_, idx) => (
+                  <button 
+                    key={idx} 
+                    className={`carousel-dot ${idx === currentSlide ? 'active' : ''}`}
+                    onClick={() => setCurrentSlide(idx)}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+        
+        <div className="modal-body">
+          <span className={`project-category ${project.category}`}>
+            {project.categoryLabel}
+          </span>
+          <h2 className="modal-title">{project.name}</h2>
+          <p className="modal-description">{project.fullDescription}</p>
+          
+          <div className="modal-section">
+            <h3>Key Features</h3>
+            <ul className="feature-list">
+              {project.features.map((feature, idx) => (
+                <li key={idx}>{feature}</li>
+              ))}
+            </ul>
+          </div>
+          
+          <div className="modal-section">
+            <h3>Technologies</h3>
+            <div className="project-tech">
+              {project.tech.map((t, idx) => (
+                <span key={idx} className="tech-tag">{t}</span>
+              ))}
+            </div>
+          </div>
+          
+          <div className="modal-links">
+            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="hero-cta">
+              <Icons.ExternalLink size={16} />
+              Live Demo
+            </a>
+            <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <Icons.GitHub size={16} />
+              View Code
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // Work Showcase with Filtering
 function Work() {
   const [ref, isVisible] = useScrollAnimation()
   const [filter, setFilter] = useState('all')
+  const [selectedProject, setSelectedProject] = useState(null)
 
   const projects = [
     {
@@ -290,8 +402,22 @@ function Work() {
       category: 'webapp',
       categoryLabel: 'Web Application',
       description: 'Full-featured e-commerce platform with payment integration, inventory management, and admin dashboard.',
-      tech: ['Django', 'React', 'PostgreSQL', 'Stripe'],
-      demo: '#',
+      fullDescription: 'A comprehensive e-commerce solution built for modern retail businesses. This platform provides a seamless shopping experience with advanced inventory tracking, secure payment processing, and a powerful admin dashboard for store management.',
+      tech: ['Django', 'React', 'PostgreSQL', 'Stripe', 'Redis'],
+      features: [
+        'Secure payment processing with Stripe',
+        'Real-time inventory management',
+        'User authentication and authorization',
+        'Order tracking and management',
+        'Admin dashboard with analytics',
+        'Email notifications'
+      ],
+      images: [
+        'https://picsum.photos/seed/ecommerce1/800/450',
+        'https://picsum.photos/seed/ecommerce2/800/450',
+        'https://picsum.photos/seed/ecommerce3/800/450'
+      ],
+      demo: 'https://github.com',
       github: 'https://github.com'
     },
     {
@@ -299,8 +425,22 @@ function Work() {
       category: 'webapp',
       categoryLabel: 'Web Application',
       description: 'Real-time task management application with team collaboration, drag-and-drop boards, and notifications.',
-      tech: ['React', 'Node.js', 'MongoDB', 'Socket.io'],
-      demo: '#',
+      fullDescription: 'A collaborative task management application designed for teams to organize, track, and manage their work efficiently. Features real-time updates and intuitive drag-and-drop interface.',
+      tech: ['React', 'Node.js', 'MongoDB', 'Socket.io', 'Express'],
+      features: [
+        'Real-time collaboration',
+        'Drag-and-drop task boards',
+        'Team workspaces',
+        'Task assignments and comments',
+        'Due dates and reminders',
+        'Activity timeline'
+      ],
+      images: [
+        'https://picsum.photos/seed/task1/800/450',
+        'https://picsum.photos/seed/task2/800/450',
+        'https://picsum.photos/seed/task3/800/450'
+      ],
+      demo: 'https://github.com',
       github: 'https://github.com'
     },
     {
@@ -308,8 +448,21 @@ function Work() {
       category: 'library',
       categoryLabel: 'Library',
       description: 'Production-ready FastAPI template with authentication, database setup, and testing infrastructure.',
-      tech: ['Python', 'FastAPI', 'SQLAlchemy', 'Pytest'],
-      demo: '#',
+      fullDescription: 'A comprehensive starting point for building production-grade APIs with FastAPI. Includes best practices for authentication, database integration, testing, and deployment.',
+      tech: ['Python', 'FastAPI', 'SQLAlchemy', 'Pytest', 'JWT'],
+      features: [
+        'JWT authentication',
+        'Database integration (SQLAlchemy)',
+        'CRUD operations scaffolding',
+        'Automated testing setup',
+        'API documentation',
+        'Docker support'
+      ],
+      images: [
+        'https://picsum.photos/seed/fastapi1/800/450',
+        'https://picsum.photos/seed/fastapi2/800/450'
+      ],
+      demo: 'https://github.com',
       github: 'https://github.com'
     },
     {
@@ -317,8 +470,22 @@ function Work() {
       category: 'website',
       categoryLabel: 'Website',
       description: 'Content management system designed for portfolios with markdown support and SEO optimization.',
-      tech: ['Django', 'PostgreSQL', 'AWS S3'],
-      demo: '#',
+      fullDescription: 'A lightweight, elegant content management system built specifically for creative professionals to showcase their work. Features markdown support, custom themes, and built-in SEO tools.',
+      tech: ['Django', 'PostgreSQL', 'AWS S3', 'Markdown'],
+      features: [
+        'Markdown content support',
+        'Customizable themes',
+        'SEO optimization tools',
+        'Media management',
+        'Blog functionality',
+        'Contact forms'
+      ],
+      images: [
+        'https://picsum.photos/seed/portfolio1/800/450',
+        'https://picsum.photos/seed/portfolio2/800/450',
+        'https://picsum.photos/seed/portfolio3/800/450'
+      ],
+      demo: 'https://github.com',
       github: 'https://github.com'
     },
     {
@@ -326,8 +493,22 @@ function Work() {
       category: 'website',
       categoryLabel: 'Website',
       description: 'Beautiful weather dashboard with forecasts, maps, and historical data visualization.',
-      tech: ['React', 'OpenWeather API', 'Chart.js'],
-      demo: '#',
+      fullDescription: 'An interactive weather application that provides current conditions, forecasts, and historical weather data with beautiful visualizations and maps.',
+      tech: ['React', 'OpenWeather API', 'Chart.js', 'Leaflet'],
+      features: [
+        'Current weather display',
+        '7-day forecast',
+        'Historical data charts',
+        'Interactive maps',
+        'Location search',
+        'Weather alerts'
+      ],
+      images: [
+        'https://picsum.photos/seed/weather1/800/450',
+        'https://picsum.photos/seed/weather2/800/450',
+        'https://picsum.photos/seed/weather3/800/450'
+      ],
+      demo: 'https://github.com',
       github: 'https://github.com'
     },
     {
@@ -335,8 +516,21 @@ function Work() {
       category: 'library',
       categoryLabel: 'Library',
       description: 'Collection of reusable Django utilities for common web development patterns.',
+      fullDescription: 'A Python package containing reusable Django utilities for common patterns including custom managers, decorators, middleware, and template tags.',
       tech: ['Python', 'Django', 'DRF'],
-      demo: '#',
+      features: [
+        'Custom model managers',
+        'API rate limiting',
+        'Caching utilities',
+        'Template filters',
+        'Logging configuration',
+        'Testing utilities'
+      ],
+      images: [
+        'https://picsum.photos/seed/django1/800/450',
+        'https://picsum.photos/seed/django2/800/450'
+      ],
+      demo: 'https://github.com',
       github: 'https://github.com'
     }
   ]
@@ -380,7 +574,11 @@ function Work() {
 
         <div className="project-grid">
           {filteredProjects.map((project, index) => (
-            <div key={index} className="project-card">
+            <div 
+              key={index} 
+              className="project-card"
+              onClick={() => setSelectedProject(project)}
+            >
               <div className="project-thumbnail">
                 <div className="project-thumbnail-icon">
                   <Icons.Code />
@@ -391,7 +589,7 @@ function Work() {
                   {project.categoryLabel}
                 </span>
                 <h3 className="project-title">
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                  <a href={project.demo} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>
                     {project.name}
                     <Icons.ExternalLink size={12} />
                   </a>
@@ -403,11 +601,11 @@ function Work() {
                   ))}
                 </div>
                 <div className="project-links">
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link">
+                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link" onClick={e => e.stopPropagation()}>
                     <Icons.ExternalLink size={14} />
                     Live Demo
                   </a>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link">
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link" onClick={e => e.stopPropagation()}>
                     <Icons.GitHub size={14} />
                     GitHub
                   </a>
@@ -416,6 +614,12 @@ function Work() {
             </div>
           ))}
         </div>
+        
+        <ProjectModal 
+          project={selectedProject} 
+          isOpen={!!selectedProject} 
+          onClose={() => setSelectedProject(null)} 
+        />
       </div>
     </section>
   )
