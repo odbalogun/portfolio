@@ -1,6 +1,38 @@
 import { useState, useEffect, useRef } from 'react'
 import './App.css'
 
+// Custom hook for animated counter
+function useCountUp(end, duration = 2000, shouldStart = false) {
+  const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    if (!shouldStart) return
+
+    let startTime = null
+    let animationFrame
+
+    const step = (timestamp) => {
+      if (!startTime) startTime = timestamp
+      const progress = Math.min((timestamp - startTime) / duration, 1)
+      setCount(Math.floor(progress * end))
+      
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(step)
+      }
+    }
+
+    animationFrame = requestAnimationFrame(step)
+
+    return () => {
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame)
+      }
+    }
+  }, [end, duration, shouldStart])
+
+  return count
+}
+
 // Custom hook for scroll animation
 function useScrollAnimation(threshold = 0.1) {
   const ref = useRef(null)
@@ -192,6 +224,9 @@ function Hero() {
 // About Section
 function About() {
   const [ref, isVisible] = useScrollAnimation()
+  const yearsCount = useCountUp(9, 1500, isVisible)
+  const projectsCount = useCountUp(35, 1500, isVisible)
+  const clientsCount = useCountUp(20, 1500, isVisible)
   
   return (
     <section ref={ref} className={`section about fade-in ${isVisible ? 'visible' : ''}`} id="about">
@@ -220,15 +255,15 @@ function About() {
             </p>
             <div className="about-stats">
               <div className="stat">
-                <div className="stat-number">9+</div>
+                <div className="stat-number">{yearsCount}+</div>
                 <div className="stat-label">Years Experience</div>
               </div>
               <div className="stat">
-                <div className="stat-number">50+</div>
+                <div className="stat-number">{projectsCount}+</div>
                 <div className="stat-label">Projects Completed</div>
               </div>
               <div className="stat">
-                <div className="stat-number">20+</div>
+                <div className="stat-number">{clientsCount}+</div>
                 <div className="stat-label">Happy Clients</div>
               </div>
             </div>
