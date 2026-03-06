@@ -153,11 +153,14 @@ function Hero() {
     <section className="hero" id="hero">
       <div className="container">
         <div className="hero-content">
-          <div className="hero-logo">
-            Odun<span className="period">.</span>
+          <div className="hero-image">
+            <img src="/oduntan_balogun.jpeg" alt="Odun" />
           </div>
-          <p className="hero-title">Full Stack Developer</p>
-          <p className="hero-tagline">Building elegant digital experiences</p>
+          <p className="hero-greeting">Hello, I'm</p>
+          <div className="hero-logo">
+            Odun Balogun
+          </div>
+          <p className="hero-tagline">I build things for the web. Welcome to my corner of the Internet.</p>
           <button className="hero-cta" onClick={scrollToWork}>
             View My Work
             <Icons.ArrowRight />
@@ -195,21 +198,25 @@ function About() {
       <div className="container">
         <div className="about-content">
           <div className="about-image">
-            <img src="/oduntan_balogun.png" alt="Oduntan Balogun" />
+            <img src="/oduntan_balogun.jpeg" alt="Oduntan Balogun" />
           </div>
           <div className="about-text">
-            <h2>About Me</h2>
+            <h2>A bit about me</h2>
             <p>
-              I'm a Senior Full Stack Developer with 9+ years of experience building 
-              scalable web applications and data-driven systems. I specialize in Python 
-              (Django, Flask, FastAPI) and React.js, with a strong background in cloud 
-              technologies and DevOps.
+              I've been building things on the web for over 9 years now. It all started 
+              with a curiosity about how things work under the hood, and that curiosity 
+              turned into a career I genuinely love.
             </p>
             <p>
-              I've led cross-functional teams and delivered high-performance solutions 
-              across fintech, telecommunications, e-commerce, and legal tech sectors. 
-              I'm passionate about clean code, automation, and mentoring developers to 
-              solve complex technical challenges.
+              These days, I spend most of my time with Python and React — crafting 
+              applications that (hopefully) make people's lives a little easier. I've 
+              worked across fintech, telecoms, e-commerce, and legal tech, but what 
+              really matters to me is building something meaningful.
+            </p>
+            <p>
+              When I'm not coding, you'll probably find me exploring new tech, 
+              mentoring fellow developers, or trying to write code that future me 
+              won't hate. Nice to meet you!
             </p>
             <div className="about-stats">
               <div className="stat">
