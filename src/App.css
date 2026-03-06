@@ -886,8 +886,8 @@
   border: 1px solid var(--border);
   border-radius: 16px;
   width: 100%;
-  max-width: 800px;
-  max-height: 90vh;
+  max-width: 1000px;
+  max-height: 95vh;
   overflow-y: auto;
   position: relative;
   animation: slideUp 0.3s ease;

@@ -412,10 +412,9 @@ function ProjectModal({ project, isOpen, onClose }) {
 }
 
 // Work Showcase with Filtering
-function Work() {
+function Work({ setSelectedProject }) {
   const [ref, isVisible] = useScrollAnimation()
   const [filter, setFilter] = useState('all')
-  const [selectedProject, setSelectedProject] = useState(null)
 
   const projects = [
     {
@@ -424,7 +423,7 @@ function Work() {
       categoryLabel: 'Web Application',
       description: 'Full-featured e-commerce platform with payment integration, inventory management, and admin dashboard.',
       fullDescription: 'A comprehensive e-commerce solution built for modern retail businesses. This platform provides a seamless shopping experience with advanced inventory tracking, secure payment processing, and a powerful admin dashboard for store management.',
-      tech: ['Django', 'React', 'PostgreSQL', 'Stripe', 'Redis'],
+      tech: ['Flask', 'React', 'PostgreSQL', 'Stripe', 'Redis'],
       features: [
         'Secure payment processing with Stripe',
         'Real-time inventory management',
@@ -449,7 +448,7 @@ function Work() {
       categoryLabel: 'Website',
       description: 'Production-ready FastAPI template with authentication, database setup, and testing infrastructure.',
       fullDescription: 'A comprehensive starting point for building production-grade APIs with FastAPI. Includes best practices for authentication, database integration, testing, and deployment.',
-      tech: ['HTML', 'CSS', 'SQLAlchemy', 'Pytest', 'JWT'],
+      tech: ['HTML', 'CSS', 'TailwindCSS', 'JQuery'],
       features: [
         'JWT authentication',
         'Database integration (SQLAlchemy)',
@@ -466,6 +465,30 @@ function Work() {
       github: 'https://github.com/odbalogun/spacedev',
       isLive: false,
       isPrivateRepo: false
+    },
+    {
+      name: 'Legacy In Order',
+      category: 'webapp',
+      categoryLabel: 'Web Application',
+      description: 'Real-time task management application with team collaboration, drag-and-drop boards, and notifications.',
+      fullDescription: 'A collaborative task management application designed for teams to organize, track, and manage their work efficiently. Features real-time updates and intuitive drag-and-drop interface.',
+      tech: ['React', 'Xano', 'AWS S3'],
+      features: [
+        'Real-time collaboration',
+        'Drag-and-drop task boards',
+        'Team workspaces',
+        'Task assignments and comments',
+        'Due dates and reminders',
+        'Activity timeline'
+      ],
+      images: [
+        '/assets/legacyinorder/image_1.png',
+        '/assets/legacyinorder/image_2.png',
+        '/assets/legacyinorder/image_3.png'
+      ],
+      demo: 'https://legacyinorder.com',
+      isLive: true,
+      isPrivateRepo: true
     },
     {
       name: 'Tonbara Joses',
@@ -492,30 +515,6 @@ function Work() {
       isLive: true,
       isPrivateRepo: false
     },
-    {
-      name: 'Legacy In Order',
-      category: 'webapp',
-      categoryLabel: 'Web Application',
-      description: 'Real-time task management application with team collaboration, drag-and-drop boards, and notifications.',
-      fullDescription: 'A collaborative task management application designed for teams to organize, track, and manage their work efficiently. Features real-time updates and intuitive drag-and-drop interface.',
-      tech: ['React', 'Xano', 'AWS S3'],
-      features: [
-        'Real-time collaboration',
-        'Drag-and-drop task boards',
-        'Team workspaces',
-        'Task assignments and comments',
-        'Due dates and reminders',
-        'Activity timeline'
-      ],
-      images: [
-        '/assets/legacyinorder/image_1.png',
-        '/assets/legacyinorder/image_2.png',
-        '/assets/legacyinorder/image_3.png'
-      ],
-      demo: 'https://legacyinorder.com',
-      isLive: true,
-      isPrivateRepo: true
-    }
   ]
 
   const filteredProjects = filter === 'all' 
@@ -615,12 +614,6 @@ function Work() {
             </div>
           ))}
         </div>
-        
-        <ProjectModal 
-          project={selectedProject} 
-          isOpen={!!selectedProject} 
-          onClose={() => setSelectedProject(null)} 
-        />
       </div>
     </section>
   )
@@ -860,16 +853,23 @@ function Footer() {
 
 // Main App
 function App() {
+  const [selectedProject, setSelectedProject] = useState(null)
+  
   return (
     <div className="app">
       <Navbar />
       <Hero />
       <About />
-      <Work />
+      <Work setSelectedProject={setSelectedProject} />
       <Skills />
       <Experience />
       <Contact />
       <Footer />
+      <ProjectModal 
+        project={selectedProject} 
+        isOpen={!!selectedProject} 
+        onClose={() => setSelectedProject(null)} 
+      />
     </div>
   )
 }
